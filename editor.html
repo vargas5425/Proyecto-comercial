@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor | VibeWear</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2 class="title-neon">Tu Vibe<br>Cart</h2>
+      <button class="close-modal" id="closeCart" style="position:relative; top:0; right:0;"><i data-feather="x"></i></button>
+    </div>
+    <div class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total:</span><span id="cartTotal" style="color: var(--neon-green)">$0 USD</span></div>
+      <button class="btn-primary" style="width: 100%">Checkout</button>
+    </div>
+  </div>
+
+  <div class="auth-modal glass-panel" id="loginModal">
+    <button class="close-modal"><i data-feather="x"></i></button>
+    <h2 id="loginTitle" class="title-neon">Iniciar Sesión</h2>
+    <form id="authForm">
+      <div id="authAlert" style="color:var(--neon-pink); display:none; margin-bottom:1rem; font-size:0.9rem; text-align:center; padding:10px; border:1px solid var(--neon-pink); border-radius:4px; background:rgba(255,42,133,0.1)"></div>
+      <div class="form-group"><label>Email</label><input type="email" class="form-control" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Contraseña</label><input type="password" class="form-control" placeholder="••••••••"></div>
+      <button type="submit" class="btn-primary auth-btn" id="loginBtnText">Entrar</button>
+      <div class="auth-switch" id="registerSwitch">¿No tienes cuenta? <a href="#">Regístrate</a></div>
+    </form>
+  </div>
+
+  <!-- Header -->
+  <header class="navbar scrolled">
+    <div class="container nav-container">
+      <div class="logo"><a href="index.html">VIBE<span>WEAR</span></a></div>
+      <nav class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="editor.html" class="active">Personalizar</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn-icon open-login"><i data-feather="user"></i></button>
+        <button class="btn-icon cart-btn"><i data-feather="shopping-cart"></i><span class="cart-count">0</span></button>
+        <button class="btn-icon mobile-menu-btn"><i data-feather="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editor Workspace -->
+  <div class="container">
+    <div class="editor-layout">
+      
+      <!-- Preview Pane -->
+      <div class="editor-preview glass-panel">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Blank Tee" id="editorPreviewImg">
+        <img src="" id="mockDesignLayer" class="mock-design-layer" style="display:none;" alt="Design Layer">
+      </div>
+
+      <!-- Controls Pane -->
+      <div class="editor-controls box">
+        <h1 class="title-neon" style="font-size: 2.5rem; margin-bottom: 1rem;">Creador</h1>
+        <p style="color:var(--text-muted); margin-bottom:2rem;">Personaliza tu prenda y hazla única. El futuro es custom.</p>
+
+        <!-- Tipos de prenda -->
+        <div class="form-group" style="margin-bottom:2rem;">
+          <label style="font-size:1rem; font-weight:bold; color:var(--text-main);">Tipo de Prenda</label>
+          <select class="form-control" id="editorTypeSelect" style="margin-top:0.5rem; background:rgba(255,255,255,0.02)">
+            <option value="oversize">Oversize Tee</option>
+            <option value="basic">Basic Premium Tee</option>
+            <option value="hoodie">Hoodie / Sudadera</option>
+          </select>
+        </div>
+
+        <!-- Colores -->
+        <div class="form-group" style="margin-bottom:2rem;">
+          <label style="font-size:1rem; font-weight:bold; color:var(--text-main);">Color Base</label>
+          <select class="form-control" id="editorColorSelect" style="margin-top:0.5rem; background:rgba(255,255,255,0.02)">
+            <option value="Black">Dark Void (Black)</option>
+            <option value="Pink">Neon Pink</option>
+            <option value="Cyan">Cyber Cyan</option>
+            <option value="Green">Acid Green</option>
+            <option value="Purple">Deep Purple</option>
+          </select>
+        </div>
+        
+        <!-- Talla -->
+        <div class="form-group" style="margin-bottom:2rem;">
+          <label style="font-size:1rem; font-weight:bold; color:var(--text-main);">Talla</label>
+          <div class="size-options" style="margin-top:0.5rem;">
+            <button class="size-btn">S</button>
+            <button class="size-btn active">M</button>
+            <button class="size-btn">L</button>
+            <button class="size-btn">XL</button>
+          </div>
+        </div>
+
+        <!-- Upload Design -->
+        <div class="form-group" style="margin-bottom:2rem; padding:1.5rem; border:1px dashed var(--neon-cyan); border-radius:8px; text-align:center; background:rgba(0,240,255,0.02)">
+          <i data-feather="upload-cloud" style="color:var(--neon-cyan); width:40px; height:40px; margin-bottom:1rem;"></i>
+          <p style="margin-bottom:1rem;">Sube tu diseño o logo (PNG transparente recomendado)</p>
+          <input type="file" id="mockUpload" accept="image/*" style="display:none;">
+          <label for="mockUpload" class="btn-secondary" style="font-size:0.9rem; margin:0 auto; cursor:pointer;" id="uploadLabelText">Seleccionar Archivo</label>
+        </div>
+
+        <!-- Add Text (Mock) -->
+        <div class="form-group" style="margin-bottom:3rem;">
+          <label style="font-size:1rem; font-weight:bold; color:var(--text-main);">Añadir Texto Cyber</label>
+          <div style="display:flex; gap:10px; margin-top:0.5rem;">
+            <input type="text" class="form-control" placeholder="Ej: Error 404...">
+            <button class="btn-secondary" style="padding:10px 15px;"><i data-feather="plus"></i></button>
+          </div>
+        </div>
+
+        <div style="padding-top:2rem; border-top:1px solid var(--glass-border);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+            <span style="font-size:1.2rem;">Total Estimado:</span>
+            <span class="price-big" style="margin:0; font-size:1.8rem;">$45.00</span>
+          </div>
+          <button class="btn-primary" style="width:100%; font-size:1.2rem;" id="addToCartEditor">Confirmar y Añadir a Carrito</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+  <script>feather.replace();</script>
+</body>
+</html>

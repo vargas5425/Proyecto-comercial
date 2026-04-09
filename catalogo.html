@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | VibeWear</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Auth Modal & Cart Sidebar (Incluidas aquí por simplicidad) -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2 class="title-neon">Tu Vibe<br>Cart</h2>
+      <button class="close-modal" id="closeCart" style="position:relative; top:0; right:0;"><i
+          data-feather="x"></i></button>
+    </div>
+    <div class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total:</span><span id="cartTotal" style="color: var(--neon-green)">$0 USD</span>
+      </div>
+      <button class="btn-primary" style="width: 100%">Checkout</button>
+    </div>
+  </div>
+
+  <div class="auth-modal glass-panel" id="loginModal">
+    <button class="close-modal"><i data-feather="x"></i></button>
+    <h2 id="loginTitle" class="title-neon">Iniciar Sesión</h2>
+    <form id="authForm">
+      <div id="authAlert"
+        style="color:var(--neon-pink); display:none; margin-bottom:1rem; font-size:0.9rem; text-align:center; padding:10px; border:1px solid var(--neon-pink); border-radius:4px; background:rgba(255,42,133,0.1)">
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" class="form-control" placeholder="tu@email.com">
+      </div>
+      <div class="form-group"><label>Contraseña</label><input type="password" class="form-control"
+          placeholder="••••••••"></div>
+      <button type="submit" class="btn-primary auth-btn" id="loginBtnText">Entrar</button>
+      <div class="auth-switch" id="registerSwitch">¿No tienes cuenta? <a href="#">Regístrate</a></div>
+    </form>
+  </div>
+
+  <!-- Header -->
+  <header class="navbar scrolled">
+    <div class="container nav-container">
+      <div class="logo"><a href="index.html">VIBE<span>WEAR</span></a></div>
+      <nav class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html" class="active">Catálogo</a>
+        <a href="catalogo.html">Oversize</a>
+        <a href="editor.html">Personalizar</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn-icon open-login"><i data-feather="user"></i></button>
+        <button class="btn-icon cart-btn"><i data-feather="shopping-cart"></i><span class="cart-count">0</span></button>
+        <button class="btn-icon mobile-menu-btn"><i data-feather="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Catalog Main -->
+  <div class="catalog-page container">
+    <div class="catalog-header">
+      <h1 class="title-neon" style="font-size: 2.5rem;">The Drop</h1>
+      <div class="search-bar">
+        <i data-feather="search" style="color:var(--text-muted); width: 18px"></i>
+        <input type="text" placeholder="Buscar vibes...">
+      </div>
+    </div>
+
+    <div class="catalog-layout">
+      <!-- Sidebar Filters -->
+      <aside class="filters-sidebar">
+        <div class="filter-group">
+          <h4>Categoría <i data-feather="chevron-down"></i></h4>
+          <div class="filter-options">
+            <label class="filter-label"><input type="checkbox" checked> Todos</label>
+            <label class="filter-label"><input type="checkbox"> Oversize</label>
+            <label class="filter-label"><input type="checkbox"> Cropped</label>
+            <label class="filter-label"><input type="checkbox"> Hoodies</label>
+            <label class="filter-label"><input type="checkbox"> Básicos Premium</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <h4>Temática <i data-feather="chevron-down"></i></h4>
+          <div class="filter-options">
+            <label class="filter-label"><input type="checkbox"> Cyberpunk</label>
+            <label class="filter-label"><input type="checkbox"> Anime / Manga</label>
+            <label class="filter-label"><input type="checkbox"> Memes & Frases</label>
+            <label class="filter-label"><input type="checkbox"> Custom 100%</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <h4>Precio <i data-feather="chevron-down"></i></h4>
+          <div class="filter-options">
+            <label class="filter-label"><input type="radio" name="price" checked> Mostrar Todos</label>
+            <label class="filter-label"><input type="radio" name="price"> Menos de $30</label>
+            <label class="filter-label"><input type="radio" name="price"> $30 - $50</label>
+            <label class="filter-label"><input type="radio" name="price"> Más de $50</label>
+          </div>
+        </div>
+        <button class="btn-secondary" style="width: 100%">Aplicar Filtros</button>
+      </aside>
+
+      <!-- Product Grid -->
+      <div class="products-grid">
+        <!-- Item 1 -->
+        <a href="producto.html" class="product-card">
+          <div class="product-image-container">
+            <span class="product-badge">HOT</span>
+            <img
+              src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+              alt="Cyber Ghost">
+            <div class="product-overlay"><span class="btn-secondary" style="font-size: 0.8rem">Personalizar</span></div>
+          </div>
+          <div class="product-info">
+            <h3>Cyber Ghost Tee</h3>
+            <div class="product-price">$34.90</div>
+          </div>
+        </a>
+        <!-- Item 2 -->
+        <a href="producto.html" class="product-card">
+          <div class="product-image-container">
+            <img
+              src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+              alt="Neon Glitch">
+            <div class="product-overlay"><span class="btn-secondary" style="font-size: 0.8rem">Personalizar</span></div>
+          </div>
+          <div class="product-info">
+            <h3>Neon Glitch Drop</h3>
+            <div class="product-price">$39.90</div>
+          </div>
+        </a>
+        <!-- Item 3 -->
+        <a href="producto.html" class="product-card">
+          <div class="product-image-container">
+            <img
+              src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+              alt="Toxic Green">
+            <div class="product-overlay"><span class="btn-secondary" style="font-size: 0.8rem">Personalizar</span></div>
+          </div>
+          <div class="product-info">
+            <h3>Toxic Outline Hoodie</h3>
+            <div class="product-price">$59.90</div>
+          </div>
+        </a>
+        <!-- Item 4 -->
+        <a href="producto.html" class="product-card">
+          <div class="product-image-container">
+            <span class="product-badge" style="background:var(--neon-green); color:#000">NEW</span>
+            <img
+              src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+              alt="Tokyo Drift">
+            <div class="product-overlay"><span class="btn-secondary" style="font-size: 0.8rem">Personalizar</span></div>
+          </div>
+          <div class="product-info">
+            <h3>Tokyo Drift Basic</h3>
+            <div class="product-price">$29.90</div>
+          </div>
+        </a>
+        <!-- Item 5 -->
+        <a href="producto.html" class="product-card">
+          <div class="product-image-container">
+            <img
+              src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+              alt="Acid Wash">
+            <div class="product-overlay"><span class="btn-secondary" style="font-size: 0.8rem">Personalizar</span></div>
+          </div>
+          <div class="product-info">
+            <h3>Acid Wash Oversize</h3>
+            <div class="product-price">$45.00</div>
+          </div>
+        </a>
+        <!-- Item 6 -->
+        <a href="producto.html" class="product-card">
+          <div class="product-image-container">
+            <img src="img/1.jfif" alt="Future Punk">
+            <div class="product-overlay"><span class="btn-secondary" style="font-size: 0.8rem">Personalizar</span></div>
+          </div>
+          <div class="product-info">
+            <h3>Future Punk Tee</h3>
+            <div class="product-price">$32.90</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Pagination (Mock) -->
+      <div
+        style="grid-column: 1 / -1; display:flex; justify-content:center; margin-top: 3rem; margin-bottom: 2rem; gap: 1rem;">
+        <button class="btn-icon"><i data-feather="chevron-left"></i></button>
+        <button class="btn-icon"
+          style="background:var(--neon-pink); color:#fff; border-color:var(--neon-pink)">1</button>
+        <button class="btn-icon">2</button>
+        <button class="btn-icon">3</button>
+        <button class="btn-icon"><i data-feather="chevron-right"></i></button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo" style="margin-bottom: 1rem;">VIBE<span>WEAR</span></div>
+          <p style="color: var(--text-muted); max-width: 250px;">El hub de personalización para la cultura cybergoth,
+            streetwear y underground.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#">Catálogo</a></li>
+            <li><a href="#">Oversize</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Soporte</h4>
+          <ul>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+  <script>feather.replace();</script>
+</body>
+
+</html>

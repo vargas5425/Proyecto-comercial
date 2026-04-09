@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Ghost Tee | VibeWear</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2 class="title-neon">Tu Vibe<br>Cart</h2>
+      <button class="close-modal" id="closeCart" style="position:relative; top:0; right:0;"><i data-feather="x"></i></button>
+    </div>
+    <div class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total:</span><span id="cartTotal" style="color: var(--neon-green)">$0 USD</span></div>
+      <button class="btn-primary" style="width: 100%">Checkout</button>
+    </div>
+  </div>
+
+  <div class="auth-modal glass-panel" id="loginModal">
+    <button class="close-modal"><i data-feather="x"></i></button>
+    <h2 id="loginTitle" class="title-neon">Iniciar Sesión</h2>
+    <form id="authForm">
+      <div id="authAlert" style="color:var(--neon-pink); display:none; margin-bottom:1rem; font-size:0.9rem; text-align:center; padding:10px; border:1px solid var(--neon-pink); border-radius:4px; background:rgba(255,42,133,0.1)"></div>
+      <div class="form-group"><label>Email</label><input type="email" class="form-control" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Contraseña</label><input type="password" class="form-control" placeholder="••••••••"></div>
+      <button type="submit" class="btn-primary auth-btn" id="loginBtnText">Entrar</button>
+      <div class="auth-switch" id="registerSwitch">¿No tienes cuenta? <a href="#">Regístrate</a></div>
+    </form>
+  </div>
+
+  <!-- Header -->
+  <header class="navbar scrolled">
+    <div class="container nav-container">
+      <div class="logo"><a href="index.html">VIBE<span>WEAR</span></a></div>
+      <nav class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="catalogo.html">Oversize</a>
+        <a href="editor.html">Personalizar</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn-icon open-login"><i data-feather="user"></i></button>
+        <button class="btn-icon cart-btn"><i data-feather="shopping-cart"></i><span class="cart-count">0</span></button>
+        <button class="btn-icon mobile-menu-btn"><i data-feather="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Product Detail -->
+  <div class="container" style="padding-bottom: 100px;">
+    <div class="product-detail-layout">
+      <!-- Gallery -->
+      <div class="product-gallery">
+        <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cyber Ghost" class="main-image" id="mainProductImage">
+        <!-- Thumbnail mock (no JS logic just CSS structure) -->
+        <div style="display:flex; gap:10px; margin-top:10px;">
+          <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" style="width:80px; height:80px; object-fit:cover; border-radius:8px; border:2px solid var(--neon-cyan)">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" style="width:80px; height:80px; object-fit:cover; border-radius:8px; opacity:0.5;">
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="product-info-detail">
+        <div class="hero-tag" style="margin-bottom:1rem">Oversize Fit</div>
+        <h1 id="productDetailTitle">Cyber Ghost Tee</h1>
+        <div class="price-big" id="productDetailPrice">$34.99 USD</div>
+        
+        <p style="color:var(--text-muted); margin-bottom: 2rem; font-size:1.1rem;">
+          Polera 100% algodón cyber-premium de 240gsm. Corte Boxy/Oversize con drop shoulder. Gráfico con impresión de alta densidad estilo vaporwave cyberpunk.
+        </p>
+
+        <!-- Color Selector -->
+        <div class="selector-group">
+          <h4>Color Base <span id="colorLabel" style="color:var(--text-muted); font-size:0.9rem; font-weight:normal;">Black</span></h4>
+          <div class="color-options">
+            <div class="color-btn active" data-color="Black" style="background-color: #111;"></div>
+            <div class="color-btn" data-color="Pink" style="background-color: #ff2a85;"></div>
+            <div class="color-btn" data-color="Cyan" style="background-color: #00f0ff;"></div>
+            <div class="color-btn" data-color="Purple" style="background-color: #b026ff;"></div>
+          </div>
+        </div>
+
+        <!-- Size Selector -->
+        <div class="selector-group">
+          <h4>Talla</h4>
+          <div class="size-options">
+            <button class="size-btn">S</button>
+            <button class="size-btn">M</button>
+            <button class="size-btn active">L</button>
+            <button class="size-btn">XL</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:1rem; margin-top:3rem;">
+          <button class="btn-primary" id="addToCartDetail" style="flex:1;">Agregar al Carrito</button>
+          <button class="btn-icon" style="width:55px; height:55px;"><i data-feather="heart"></i></button>
+        </div>
+
+        <div class="customizer-trigger">
+          <h3 class="title-neon" style="font-size:1.5rem; margin-bottom:0.5rem">Make it Yours</h3>
+          <p style="color:var(--text-muted); margin-bottom:1rem">Añade tu propio texto, cambia o sube un logo al diseño de esta polera.</p>
+          <a href="editor.html" class="btn-secondary" style="font-size:0.9rem"><i data-feather="edit-3" style="margin-right:8px; width:16px;"></i> Ir al Editor</a>
+        </div>
+
+        <!-- Accordions/Info -->
+        <div style="border-top: 1px solid var(--glass-border); margin-top:2rem; padding-top:1.5rem;">
+          <h4 style="margin-bottom:1rem; display:flex; justify-content:space-between">Detalles <i data-feather="chevron-down"></i></h4>
+          <p style="color:var(--text-muted); font-size:0.9rem">Material: 100% Algodón peruano. Lavar en frío. Estampado DTF anti-fade.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col"><div class="logo" style="margin-bottom: 1rem;">VIBE<span>WEAR</span></div></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+  <script>feather.replace();</script>
+</body>
+</html>
